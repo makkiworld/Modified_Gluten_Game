@@ -103,40 +103,23 @@ function init() {
 
   // Spray bottle and winning certificate
 
-  spray.addEventListener('click', () => {
+spray.addEventListener('click', () => {
 
-    if (gameOver) return
+  if (gameOver) return
 
-    if (clickCount >= 5 && clickCount < 10) {
+  gameOver = true
 
-      gameOver = true
+  foodIntervals.forEach(clearInterval)
 
-      // Stop gluten movement
+  cover.innerHTML = ''
 
-      foodIntervals.forEach(clearInterval)
+  document.body.classList.remove('danger')
 
-      // Remove gluten
+  button.classList.remove('animate')
 
-      cover.innerHTML = ''
+  document.body.classList.add('winner')
 
-      // Stop red alarm
-
-      document.body.classList.remove('danger')
-
-      // Stop knife animation
-
-      button.classList.remove('animate')
-
-      // Show winning certificate
-
-      document.body.classList.add('winner')
-
-    } else if (clickCount < 5) {
-
-      location.reload()
-
-    }
-
+})
   })
 
   window.addEventListener('resize', () => {
