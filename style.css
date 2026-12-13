@@ -292,6 +292,76 @@ body.danger .warning-popup {
 
 @media (prefers-reduced-motion: reduce) {
   body.danger .alarm-light {
+
+    .win-popup {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 650px;
+  max-width: 90vw;
+  z-index: 100;
+  text-align: center;
+  display: none;
+  transform: translateX(-50%);
+}
+
+.win-popup img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
+}
+
+body.winner .win-popup {
+  display: block;
+  animation: slideDown 1.2s ease-out forwards;
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translate(-50%, -110%);
+  }
+
+  80% {
+    transform: translate(-50%, 3%);
+  }
+
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+.restart {
+  position: static;
+  width: 220px;
+  padding: 15px;
+  margin: 20px auto;
+  background: #287d32;
+  border: 3px solid #8ee85c;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+}
+
+.restart:hover {
+  background: #3ca84a;
+  margin: 20px auto;
+  border: 3px solid #8ee85c;
+}
+
+body.winner .wrapper,
+body.winner .spray {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.winner .win-popup {
+    animation: none;
+  }
+}
     animation: none;
     opacity: 0.5;
   }
