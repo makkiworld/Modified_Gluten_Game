@@ -492,3 +492,6 @@ body.loser .spray {
     animation: none;
   }
 }
+.sign {
+  display: none;
+}
