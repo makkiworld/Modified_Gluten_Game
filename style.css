@@ -421,3 +421,74 @@ body.winner .alarm-light {
     animation: none;
   }
 }
+
+/* Losing screen */
+
+.lose-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 650px;
+  max-width: 90vw;
+  text-align: center;
+  z-index: 100;
+  display: none;
+}
+
+.lose-popup img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+body.loser .lose-popup {
+  display: block;
+  animation: losePop 0.5s ease-out forwards;
+}
+
+@keyframes losePop {
+  from {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Red blurry background */
+
+body.loser .alarm-light {
+  display: block;
+  background: rgba(255, 0, 0, 0.25);
+  box-shadow: inset 0 0 150px 50px red;
+  backdrop-filter: blur(8px);
+  z-index: 90;
+  animation: alarmPulse 1.2s infinite alternate;
+}
+
+/* Red TRY AGAIN button */
+
+.lose-restart {
+  background: #b22222;
+  border-color: #ff7777;
+}
+
+.lose-restart:hover {
+  background: #dc3030;
+}
+
+body.loser .wrapper,
+body.loser .spray {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.loser .alarm-light,
+  body.loser .lose-popup {
+    animation: none;
+  }
+}
