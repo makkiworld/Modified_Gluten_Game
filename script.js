@@ -37,6 +37,9 @@ function init() {
   const trigger = () => {
     if (!canClick) return
     canClick = false
+     pos = pandaFace.getBoundingClientRect()
+
+  button.classList.add('animate')
       clickCount++
 
   if (clickCount === 5) {
