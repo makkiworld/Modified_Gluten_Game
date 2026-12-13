@@ -88,7 +88,20 @@ function init() {
     if (clickCount === 5) {
       document.body.classList.add('danger')
     }
+if (clickCount === 8) {
+  gameOver = true
 
+  foodIntervals.forEach(clearInterval)
+
+  document.body.classList.remove('danger')
+  document.body.classList.add('loser')
+
+  setTimeout(() => {
+    button.classList.remove('animate')
+  }, 560)
+
+  return
+}
     setTimeout(() => {
       createFood()
     }, 560)
