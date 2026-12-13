@@ -120,7 +120,7 @@ spray.addEventListener('click', () => {
   document.body.classList.add('winner')
 
 })
-  })
+  
 
   window.addEventListener('resize', () => {
     pos = pandaFace.getBoundingClientRect()
