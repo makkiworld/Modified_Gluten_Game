@@ -43,13 +43,15 @@ function init() {
     document.body.classList.add('danger')
   }
 
-    setTimeout(() => {
-      createFood()
-      setTimeout(() => {
-        button.classList.remove('animate')
-        canClick = true
-      }, 1200)
-    }, 560)
+
+  setTimeout(() => {
+    createFood()
+  }, 560)
+
+  setTimeout(() => {
+    button.classList.remove('animate')
+    canClick = true
+  }, 1200)
   }
 
   button.addEventListener('click', trigger)
