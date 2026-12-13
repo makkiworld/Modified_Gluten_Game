@@ -7,7 +7,7 @@ function init() {
   const cover = document.querySelector('.cover')
   let pos = pandaFace.getBoundingClientRect()
   let canClick = true
-
+  let clickCount = 0
   const moveFood = target => {
     target.style.transition = '10s'
     const randomTop = Math.ceil(Math.random() * 100)
@@ -37,8 +37,11 @@ function init() {
   const trigger = () => {
     if (!canClick) return
     canClick = false
-    pos = pandaFace.getBoundingClientRect()
-    button.classList.add('animate')
+      clickCount++
+
+  if (clickCount === 5) {
+    document.body.classList.add('danger')
+  }
 
     setTimeout(() => {
       createFood()
