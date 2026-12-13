@@ -1,15 +1,19 @@
-
 * {
   box-sizing: border-box;
 }
 
 body {
-  width: 100%;
-  height: 100vh;
+  padding: 0;
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #423a41;
   background-image: url('table.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
 }
 
 .sign {
@@ -36,7 +40,11 @@ body {
   flex-direction: column;
 }
 
-span { margin-left: 12px; }
+span {
+  margin-left: 12px;
+}
+
+/* Gluten particles */
 
 .panda {
   position: absolute;
@@ -49,42 +57,36 @@ span { margin-left: 12px; }
   text-align: center;
 }
 
-button {
-  width: 180px;
-  padding: 10px 14px;
+/* Knife */
+
+.wrapper button {
+  width: 400px;
+  padding: 0;
+  background: none;
+  border: none;
+  position: relative;
+  top: 15px;
+  left: 75px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border: solid rgb(131, 88, 59);
-  border-width: 2px 2px 7px 2px;
-  border-radius: 10px;
-  background-color: rgb(83, 39, 9);
-  font-family: 'Press Start 2P', cursive;
-  font-size: 15px;
-  color: white;
-  transition: 0.3s;
   cursor: pointer;
+  z-index: 2;
 }
 
-button:hover {
-  border-width: 2px 2px 4px 2px;
-  margin-top: 3px;
-}
-
-button:focus {
+.wrapper button:focus {
   outline: none;
-  box-shadow: 0 0 0 4px hotpink;
 }
 
 .panda_face {
   position: relative;
-  height: 25px;
+  height: auto;
   width: auto;
 }
 
-.emoji {
-  font-size: 22px;
-  line-height: 25px;
+.knife {
+  width: 100%;
+  display: block;
 }
 
 button:hover .panda_face {
@@ -96,29 +98,19 @@ button:hover .panda_face {
     top: 0;
     transform: scale(1);
   }
+
   50% {
     top: -5px;
     transform: scale(0.95, 1.05);
   }
+
   90% {
     transform: scale(1.1, 0.9);
   }
+
   100% {
     top: 0;
     transform: scale(1);
-  }
-}
-
-button.animate .emoji {
-  animation: spin infinite linear 0.5s;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0);
-  }
-  100% {
-    transform: rotate(-720deg);
   }
 }
 
@@ -136,53 +128,33 @@ button.animate .panda_face {
     transform-origin: bottom right;
     transform: translate(0, 0) rotate(0deg);
   }
+
   40% {
     transform: translate(5px, 0) rotate(45deg);
   }
+
   70% {
     transform-origin: bottom right;
     transform: translate(5px, 0) rotate(45deg);
   }
+
   85% {
     transform-origin: bottom left;
     transform: translate(0, 0) rotate(-20deg);
   }
+
   95% {
     transform: translate(0, 0) rotate(0deg);
   }
+
   100% {
     transform-origin: bottom right;
     transform: translate(0, 0) rotate(0deg);
   }
 }
-button {
-  width: 400px;
-  padding: 0;
-  background: none;
-  border: none;
-  position: relative;
-  top: 15px;
-  left: 75px;
-}
 
-button:hover {
-  margin-top: 0;
-}
+/* Bread */
 
-button:focus {
-  box-shadow: none;
-}
-
-.panda_face {
-  height: auto;
-}
-
-
-
-.knife {
-  width: 100%;
-  display: block;
-}
 .bread {
   position: absolute;
   width: 180px;
@@ -193,9 +165,15 @@ button:focus {
   image-rendering: pixelated;
 }
 
-.bread_back { z-index: 1; }
-button { z-index: 2; }
-.bread_front { z-index: 3; }
+.bread_back {
+  z-index: 1;
+}
+
+.bread_front {
+  z-index: 3;
+}
+
+/* Original instructions */
 
 .instructions {
   position: fixed;
@@ -221,6 +199,8 @@ button { z-index: 2; }
   line-height: 1.8;
   margin: 0;
 }
+
+/* Spray bottle */
 
 .spray {
   position: fixed;
@@ -252,6 +232,7 @@ button { z-index: 2; }
   text-shadow: 2px 2px 0 #000;
 }
 
+/* Red emergency alarm */
 
 .alarm-light {
   position: fixed;
@@ -269,9 +250,16 @@ body.danger .alarm-light {
 }
 
 @keyframes alarmPulse {
-  from { opacity: 0.2; }
-  to { opacity: 0.85; }
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.85;
+  }
 }
+
+/* Warning picture */
 
 .warning-popup {
   position: fixed;
@@ -293,10 +281,9 @@ body.danger .warning-popup {
   display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body.danger .alarm-light {
+/* Winning certificate */
 
-    .win-popup {
+.win-popup {
   position: fixed;
   top: 0;
   left: 50%;
@@ -321,6 +308,8 @@ body.winner .win-popup {
   animation: slideDown 1.2s ease-out forwards;
 }
 
+/* Certificate enters from the TOP */
+
 @keyframes slideDown {
   0% {
     transform: translate(-50%, -110%);
@@ -334,6 +323,8 @@ body.winner .win-popup {
     transform: translate(-50%, 0);
   }
 }
+
+/* Play again button */
 
 .restart {
   position: static;
@@ -351,35 +342,24 @@ body.winner .win-popup {
 
 .restart:hover {
   background: #3ca84a;
-  margin: 20px auto;
-  border: 3px solid #8ee85c;
 }
+
+/* Stop gameplay after winning */
 
 body.winner .wrapper,
 body.winner .spray {
   pointer-events: none;
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
-  body.winner .win-popup {
-    animation: none;
-  }
-}
-
-    body {
-  width: 100%;
-  height: 100vh;
-  background-image: url('table.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.sign {
-  position: fixed;
-  bottom: 0;
-}
+  body.danger .alarm-light {
     animation: none;
     opacity: 0.5;
+  }
+
+  body.winner .win-popup {
+    animation: none;
   }
 }
