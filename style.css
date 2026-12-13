@@ -359,6 +359,38 @@ body.winner .spray {
     opacity: 0.5;
   }
 
+  /* Green victory background */
+
+body.winner::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 255, 80, 0.15);
+  box-shadow: inset 0 0 120px 40px limegreen;
+  pointer-events: none;
+  z-index: 90;
+  animation: victoryGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes victoryGlow {
+  from {
+    background: rgba(0, 255, 80, 0.10);
+    box-shadow: inset 0 0 80px 20px limegreen;
+  }
+
+  to {
+    background: rgba(0, 255, 80, 0.25);
+    box-shadow: inset 0 0 150px 50px limegreen;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.winner::before {
+    animation: none;
+  }
+}
+
   body.winner .win-popup {
     animation: none;
   }
